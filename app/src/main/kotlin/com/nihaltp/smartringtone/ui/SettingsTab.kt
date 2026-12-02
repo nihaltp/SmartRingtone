@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -1055,87 +1056,40 @@ fun SettingsLinkRow(
 
 @Composable
 fun LicensesDialog(onDismiss: () -> Unit) {
-    AlertDialog(
+    androidx.compose.ui.window.Dialog(
         onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = stringResource(R.string.licenses_title),
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold,
-                fontSize = 16.sp,
-            )
-        },
-        text = {
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 300.dp)
-                        .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.third_party_licenses),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = AccentColor,
-                    fontFamily = FontFamily.Monospace,
-                )
-
-                LicenseItem(
-                    name = stringResource(R.string.lic_jetpack),
-                    license = stringResource(R.string.lic_apache_desc),
-                )
-
-                Divider(color = BorderColor)
-
-                LicenseItem(
-                    name = stringResource(R.string.lic_kotlin),
-                    license = stringResource(R.string.lic_apache_desc),
-                )
-
-                Divider(color = BorderColor)
-
-                LicenseItem(
-                    name = stringResource(R.string.lic_gson),
-                    license = stringResource(R.string.lic_apache_desc),
+        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+    ) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background,
+        ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                // Toolbar
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    IconButton(onClick = onDismiss) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.back),
+                        )
+                    }
+                    Text(
+                        text = stringResource(R.string.licenses_title),
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.padding(start = 12.dp),
+                    )
+                }
+                
+                // LibrariesContainer
+                com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer(
+                    modifier = Modifier.fillMaxSize()
                 )
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(
-                    text = stringResource(R.string.close),
-                    color = AccentColor,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-        },
-        containerColor = CardBackground,
-        titleContentColor = TextPrimary,
-        textContentColor = TextSecondary,
-    )
-}
-
-@Composable
-fun LicenseItem(
-    name: String,
-    license: String,
-) {
-    Column {
-        Text(
-            text = name,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = TextPrimary,
-        )
-        Spacer(modifier = Modifier.height(2.dp))
-        Text(
-            text = license,
-            fontSize = 11.sp,
-            color = TextSecondary,
-            lineHeight = 16.sp,
-        )
+        }
     }
 }
 

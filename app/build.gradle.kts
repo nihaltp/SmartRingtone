@@ -12,6 +12,11 @@ plugins {
     id("kotlin-android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jlleitschuh.gradle.ktlint")
+    id("com.mikepenz.aboutlibraries.plugin")
+}
+
+aboutLibraries {
+    registerAndroidTasks = true
 }
 
 android {
@@ -114,6 +119,9 @@ dependencies {
     // Gson for JSON Serialization in SharedPreferences
     implementation("com.google.code.gson:gson:2.14.0")
 
+    // AboutLibraries
+    implementation("com.mikepenz:aboutlibraries-compose-m3:11.2.3")
+
     // Tooling/Test
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
@@ -136,4 +144,16 @@ android.applicationVariants.all {
         val output = this as? com.android.build.gradle.api.ApkVariantOutput
         output?.versionCodeOverride = variant.versionCode * 10
     }
+}
+
+
+
+val generateAboutLibs = tasks.register<Copy>("generateAboutLibs") {
+    dependsOn("exportLibraryDefinitions")
+    from(layout.buildDirectory.file("generated/aboutLibraries/aboutlibraries.json"))
+    into("src/main/res/raw")
+}
+
+tasks.named("preBuild") {
+    dependsOn(generateAboutLibs)
 }
