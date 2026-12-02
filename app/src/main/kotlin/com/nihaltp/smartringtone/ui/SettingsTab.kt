@@ -1083,10 +1083,10 @@ fun LicensesDialog(onDismiss: () -> Unit) {
                         modifier = Modifier.padding(start = 12.dp),
                     )
                 }
-                
+
                 // LibrariesContainer
                 com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer(
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 )
             }
         }
