@@ -68,7 +68,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             val themeMode by viewModel.theme.collectAsState()
             val useDynamicColor by viewModel.useDynamicColor.collectAsState()
-            SmartRingtoneTheme(themeMode = themeMode, useDynamicColor = useDynamicColor) {
+            // Disable dynamic colors in screenshot mode for consistent screenshots
+            val isScreenshotMode = com.nihaltp.smartringtone.data.PreferenceHelper.isScreenshotMode(this)
+            val effectiveUseDynamicColor = useDynamicColor && !isScreenshotMode
+            SmartRingtoneTheme(themeMode = themeMode, useDynamicColor = effectiveUseDynamicColor) {
                 MainScreen(
                     viewModel = viewModel,
                     hasPermissions = hasPermissionsState.value,
