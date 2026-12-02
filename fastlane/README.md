@@ -79,13 +79,21 @@ Build the debug APK
 
 Build the release APK
 
+### android prepare_release
+
+```sh
+[bundle exec] fastlane android prepare_release
+```
+
+Generate changelogs, commit version bump, and create a local git tag
+
 ### android github_release
 
 ```sh
 [bundle exec] fastlane android github_release
 ```
 
-Build release artifacts and create a GitHub Release
+Generate changelog, add screenshots, build release APKs, and push branch + tag
 
 ### android test
 
