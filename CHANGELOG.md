@@ -7,6 +7,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.6.2] - 2026-12-03
+
+### Fixed
+
+- 80b0dbf  fix: add checks for keystore properties existence in signing configuration
+
+### Style
+
+- 7a0c3b0  style: fix ktlint violations in SettingsTab.kt
+
+### Documentation
+
+- 78746b4  docs: update README
+- 7a19e12  docs: update README
+
+### CI/CD
+
+- a44d74d  ci: add CI workflow for building and testing Android app
+
+### Maintenance
+
+- 475b1b7  chore: add dependabot and mergify configuration files
+- 4f23d44  chore: Refactor release prep into reusable helper
+- 9ef11f9  chore: Add retries for GitHub release creation
+- 82a8877  chore: bump org.mockito.kotlin:mockito-kotlin from 5.2.1 to 6.3.0
+- fcbf8e3  chore: bump fastlane from 2.235.0 to 2.238.0
+- 01b8095  chore: update README to include additional badges
+- 624071d  chore: bump org.jetbrains.kotlinx:kotlinx-coroutines-android in /app
+- 117e1ed  chore: bump org.mockito:mockito-core from 5.8.0 to 5.23.0 in /app
+- 15d882a  chore: bump com.google.code.gson:gson from 2.10.1 to 2.14.0 in /app
+- 75d0839  chore: add AboutLibraries plugin and integrate into SettingsTab
+- 01d551c  chore: update ktlint hooks to use Gradle wrapper directly
+- 178e5a9  chore: enhance CI workflow with setup, build, and validation jobs
+- bfe85c1  chore: add release workflow and message template for APK distribution
+- 21d3d47  chore: add 'Back' string resource for navigation
+- 43d352e  chore: add aboutlibraries.json to .gitignore
+- 50147b1  chore: update release preparation process and enhance GitHub release workflow
+- da66584  chore: disable dynamic colors in screenshot mode for consistent screenshots
+
 ## [1.6.1] - 2026-07-05
 
 ### Refactor
